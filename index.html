@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💘</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ff4d8d, #ff9fcf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+.container {
+  z-index: 2;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 2px 2px 8px black;
+}
+
+.buttons {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+}
+
+/* YES */
+#yesBtn {
+  background: #00ff99;
+  cursor: pointer;
+}
+
+/* NO */
+#noBtn {
+  background: #ff3333;
+  position: absolute;
+  cursor: not-allowed;
+}
+
+/* Shake animation */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+
+/* Celebration */
+#celebrate {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: black;
+  color: white;
+  z-index: 5;
+  padding: 20px;
+  overflow: hidden;
+}
+
+#celebrate h2 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin-top: 40px;
+  text-shadow: 3px 3px 0 hotpink, -3px -3px 0 cyan;
+}
+
+#celebrate img {
+  width: 80%;
+  max-width: 300px;
+  margin-top: 20px;
+  border-radius: 20px;
+}
+
+/* Graffiti */
+.graffiti {
+  position: absolute;
+  font-size: 1.5rem;
+  font-weight: bold;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>BUGGS, WILL YOU BE MY VALENTINE? 💖</h1>
+  <div class="buttons">
+    <button id="yesBtn">YES 💘</button>
+    <button id="noBtn">NO 😏</button>
+  </div>
+</div>
+
+<div id="celebrate">
+  <h2>I KNEW YOU LOVE ME 💃🔥</h2>
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+</div>
+
+<script>
+// Floating hearts
+for (let i = 0; i < 30; i++) {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = 5 + Math.random() * 5 + "s";
+  h.style.fontSize = 20 + Math.random() * 20 + "px";
+  document.body.appendChild(h);
+}
+
+// NO button logic
+const noBtn = document.getElementById("noBtn");
+
+function escapeNo() {
+  noBtn.classList.add("shake");
+  setTimeout(() => {
+    noBtn.classList.remove("shake");
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  }, 300);
+}
+
+noBtn.addEventListener("mouseover", escapeNo);
+noBtn.addEventListener("touchstart", escapeNo);
+
+// Confetti
+function confettiBlast() {
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement("div");
+    c.innerText = "💥";
+    c.style.position = "absolute";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.top = "-10px";
+    c.style.fontSize = "20px";
+    c.style.animation = `fall ${Math.random()*2+2}s linear`;
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+// YES click
+document.getElementById("yesBtn").addEventListener("click", () => {
+  document.getElementById("celebrate").style.display = "block";
+  document.getElementById("music").play();
+  confettiBlast();
+
+  for (let i = 0; i < 15; i++) {
+    const g = document.createElement("div");
+    g.className = "graffiti";
+    g.innerText = "LOVE ❤️";
+    g.style.left = Math.random() * 90 + "vw";
+    g.style.top = Math.random() * 90 + "vh";
+    g.style.color = `hsl(${Math.random()*360},100%,60%)`;
+    g.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.getElementById("celebrate").appendChild(g);
+  }
+});
+
+// Confetti animation
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
